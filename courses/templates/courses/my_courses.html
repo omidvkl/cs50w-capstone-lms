@@ -1,0 +1,28 @@
+{% extends "courses/layout.html" %}
+
+{% block body %}
+    <h2 class="mb-4">My Enrolled Courses</h2>
+    
+    <div class="row">
+        {% for enrollment in enrollments %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-primary">
+                    {% if enrollment.course.image_url %}
+                        <img src="{{ enrollment.course.image_url }}" class="card-img-top" alt="{{ enrollment.course.title }}" style="height: 180px; object-fit: cover;">
+                    {% endif %}
+                    
+                    <div class="card-body">
+                        <h5 class="card-title">{{ enrollment.course.title }}</h5>
+                        <p class="card-text text-muted small">Enrolled on: {{ enrollment.enrolled_at|date:"M d, Y" }}</p>
+                        <a href="{% url 'course_details' enrollment.course.id %}" class="btn btn-primary w-100">Continue Learning</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <h3 class="text-muted">You haven't enrolled in any courses yet.</h3>
+                <a href="{% url 'index' %}" class="btn btn-outline-primary mt-3">Browse All Courses</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "courses/layout.html" %}
+
+{% block body %}
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'index' %}">All Courses</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'course_details' course.id %}">{{ course.title }}</a></li>
+        <li class="breadcrumb-item active">{{ lesson.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="mt-4">
+        <h1>{{ lesson.title }}</h1>
+        <hr>
+        <div class="lesson-content p-4 bg-light rounded shadow-sm">
+            {{ lesson.content|linebreaks }}
+        </div>
+    </div>
+
+    {% if lesson.quiz %}
+        <div class="mt-5 p-4 border-top text-center">
+            <h4 class="mb-3">Ready to test your knowledge?</h4>
+            <a href="{% url 'quiz_view' lesson.quiz.id %}" class="btn btn-warning btn-lg shadow">
+                Take the Lesson Quiz
+            </a>
+        </div>
+    {% endif %}
+    
+{% endblock %}
